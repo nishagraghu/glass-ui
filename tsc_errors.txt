@@ -1,0 +1,55 @@
+src/components/ui/__tests__/accordion.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/avatar.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/badge-chip.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/breadcrumb.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/button.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/card.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/combobox.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/command.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/dialog.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/divider.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/dropdown-menu.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/form-controls.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/modal.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/multiselect.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/navigation-menu.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/popover.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/progress.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/radio-group.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/select.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/slider.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/table.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/__tests__/tooltip.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/components/ui/data-grid/data-grid.stories.tsx(7,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/ui/data-grid/data-grid.stories.tsx(31,7): error TS6133: 'generateEmployees' is declared but its value is never read.
+src/components/ui/data-grid/data-grid.stories.tsx(44,7): error TS6133: 'commonColDefs' is declared but its value is never read.
+src/components/ui/data-grid/data-grid.stories.tsx(76,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(89,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(114,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(129,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(145,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(170,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(187,22): error TS6133: 'setSelected' is declared but its value is never read.
+src/components/ui/data-grid/data-grid.stories.tsx(193,19): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(212,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(229,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(245,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(299,22): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ui/data-grid/data-grid.stories.tsx(328,22): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/ui/data-grid/data-grid.stories.tsx(400,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.stories.tsx(434,17): error TS2558: Expected 0 type arguments, but got 1.
+src/components/ui/data-grid/data-grid.tsx(5,65): error TS6133: 'GridReadyEvent' is declared but its value is never read.
+src/components/ui/data-grid/data-grid.tsx(47,35): error TS2345: Argument of type '{ api: GridApi<any>; }' is not assignable to parameter of type 'GridReadyEvent<TData, any>'.
+  Type '{ api: GridApi<any>; }' is missing the following properties from type 'GridReadyEvent<TData, any>': context, type
+src/components/ui/layout.stories.tsx(54,14): error TS2322: Type '{ render: () => JSX.Element; }' is not assignable to type 'StoryAnnotations<ReactRenderer, { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }, { ...; }>'.
+  Property 'args' is missing in type '{ render: () => JSX.Element; }' but required in type '{ args: { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }; }'.
+src/components/ui/layout.stories.tsx(75,14): error TS2322: Type '{ parameters: { backgrounds: { default: string; }; }; render: () => JSX.Element; }' is not assignable to type 'StoryAnnotations<ReactRenderer, { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }, { ...; }>'.
+  Property 'args' is missing in type '{ parameters: { backgrounds: { default: string; }; }; render: () => JSX.Element; }' but required in type '{ args: { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }; }'.
+src/components/ui/layout.stories.tsx(103,14): error TS2322: Type '{ render: () => JSX.Element; }' is not assignable to type 'StoryAnnotations<ReactRenderer, { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }, { ...; }>'.
+  Property 'args' is missing in type '{ render: () => JSX.Element; }' but required in type '{ args: { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }; }'.
+src/components/ui/layout.stories.tsx(127,14): error TS2322: Type '{ render: () => JSX.Element; }' is not assignable to type 'StoryAnnotations<ReactRenderer, { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }, { ...; }>'.
+  Property 'args' is missing in type '{ render: () => JSX.Element; }' but required in type '{ args: { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }; }'.
+src/components/ui/layout.stories.tsx(140,14): error TS2322: Type '{ parameters: { backgrounds: { default: string; }; }; render: () => JSX.Element; }' is not assignable to type 'StoryAnnotations<ReactRenderer, { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }, { ...; }>'.
+  Property 'args' is missing in type '{ parameters: { backgrounds: { default: string; }; }; render: () => JSX.Element; }' but required in type '{ args: { glass?: boolean | undefined; sidebar?: ReactNode; sidebarWidth?: string | undefined; sidebarCollapsible?: boolean | undefined; sidebarDefaultCollapsed?: boolean | undefined; ... 281 more ...; onTransitionStartCapture?: TransitionEventHandler<...> | undefined; }; }'.
+src/providers/__tests__/providers.test.tsx(2,18): error TS2305: Module '"@testing-library/react"' has no exported member 'screen'.
+src/providers/__tests__/providers.test.tsx(161,57): error TS18046: 's' is of type 'unknown'.

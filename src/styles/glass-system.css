@@ -1,0 +1,423 @@
+/**
+ * Glassmorphism Design System
+ * A comprehensive CSS framework for consistent glass effects
+ */
+
+:root {
+  /* Base Glass Properties */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-bg-dark: rgba(0, 0, 0, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+  --glass-blur-heavy: 24px;
+  --glass-blur-light: 8px;
+  --glass-saturation: 180%;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  --glass-shadow-heavy: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  --glass-radius: 1rem;
+  --glass-radius-sm: 0.5rem;
+  --glass-radius-lg: 1.5rem;
+
+  /* Color Tints for Glass Variants */
+  --glass-primary: rgba(var(--primary), 0.15);
+  --glass-secondary: rgba(var(--secondary), 0.15);
+  --glass-accent: rgba(var(--accent), 0.15);
+  --glass-destructive: rgba(239, 68, 68, 0.15);
+  --glass-success: rgba(34, 197, 94, 0.15);
+  --glass-warning: rgba(234, 179, 8, 0.15);
+  --glass-info: rgba(59, 130, 246, 0.15);
+}
+
+/* Dark Mode Adjustments */
+.dark {
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-bg-dark: rgba(0, 0, 0, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   CORE GLASS UTILITIES
+   ============================================ */
+
+/* Base Glass Effect */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+}
+
+/* Glass Variants */
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light)) saturate(var(--glass-saturation));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-heavy {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Colored Glass Variants */
+.glass-primary {
+  background: var(--glass-primary);
+  border-color: rgba(var(--primary), 0.3);
+}
+
+.glass-secondary {
+  background: var(--glass-secondary);
+  border-color: rgba(var(--secondary), 0.3);
+}
+
+.glass-accent {
+  background: var(--glass-accent);
+  border-color: rgba(var(--accent), 0.3);
+}
+
+.glass-destructive {
+  background: var(--glass-destructive);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.glass-success {
+  background: var(--glass-success);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.glass-warning {
+  background: var(--glass-warning);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+/* ============================================
+   GLASS INPUTS & CONTROLS
+   ============================================ */
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.glass-input:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(var(--primary), 0.5);
+  box-shadow: 0 0 0 2px rgba(var(--primary), 0.2);
+  outline: none;
+}
+
+.dark .glass-input {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dark .glass-input:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   GLASS BUTTONS
+   ============================================ */
+
+.glass-button {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.glass-button:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.1));
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-button:active {
+  transform: translateY(0);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+/* ============================================
+   GLASS OVERLAYS
+   ============================================ */
+
+.glass-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+}
+
+.glass-overlay-light {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* ============================================
+   GLASS NAVIGATION
+   ============================================ */
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.dark .glass-nav {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border-right: 1px solid var(--glass-border);
+}
+
+.dark .glass-sidebar {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================
+   GLASS TABLES
+   ============================================ */
+
+.glass-table {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  overflow: hidden;
+}
+
+.glass-table th {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ============================================
+   GLASS MODALS & DIALOGS
+   ============================================ */
+
+.glass-modal {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-lg);
+  box-shadow: var(--glass-shadow-heavy);
+}
+
+/* ============================================
+   GLASS DROPDOWNS & POPOVERS
+   ============================================ */
+
+.glass-dropdown {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ============================================
+   GLASS BADGES & TAGS
+   ============================================ */
+
+.glass-badge {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+}
+
+/* ============================================
+   GLASS BREADCRUMB
+   ============================================ */
+
+.glass-breadcrumb {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  padding: 0.5rem 1rem;
+}
+
+.glass-breadcrumb.pill {
+  border-radius: 9999px;
+}
+
+/* ============================================
+   GLASS SKELETON
+   ============================================ */
+
+.glass-skeleton {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+}
+
+.glass-skeleton-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+}
+
+/* ============================================
+   GLASS ACCORDION
+   ============================================ */
+
+.glass-accordion {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  overflow: hidden;
+}
+
+.glass-accordion > .glass-accordion-item {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-accordion > .glass-accordion-item:last-child {
+  border-bottom: none;
+}
+
+.glass-accordion-trigger {
+  transition: background-color 0.15s ease;
+}
+
+.glass-accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================
+   CUSTOM CSS SUPPORT
+   Add custom styles via CSS variables or classes
+   ============================================ */
+
+/* Custom Glass Style Helper */
+[style*="--custom-glass"] {
+  background: var(--custom-glass-bg, var(--glass-bg));
+  backdrop-filter: blur(var(--custom-glass-blur, var(--glass-blur))) 
+                  saturate(var(--custom-glass-saturation, var(--glass-saturation)));
+  -webkit-backdrop-filter: blur(var(--custom-glass-blur, var(--glass-blur))) 
+                          saturate(var(--custom-glass-saturation, var(--glass-saturation)));
+  border: 1px solid var(--custom-glass-border, var(--glass-border));
+  border-radius: var(--custom-glass-radius, var(--glass-radius));
+  box-shadow: var(--custom-glass-shadow, var(--glass-shadow));
+}
+
+/* Animation Classes */
+@keyframes glass-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+@keyframes glass-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-animate-fade {
+  animation: glass-fade-in 0.3s ease-out;
+}
+
+.glass-animate-slide {
+  animation: glass-slide-up 0.3s ease-out;
+}
+
+/* Hover Lift Effect */
+.glass-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-heavy);
+}
+
+/* Gradient Backgrounds */
+.glass-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+/* Border Glow Effect */
+.glass-glow {
+  box-shadow: 
+    0 0 20px rgba(var(--primary), 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Inner Shadow for Depth */
+.glass-inset {
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}

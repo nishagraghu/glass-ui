@@ -1,0 +1,401 @@
+/* Import Glassmorphism Design System */
+@import './styles/glass-system.css';
+@import 'ag-grid-community/styles/ag-grid.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+ 
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+ 
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+ 
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+ 
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+ 
+    --radius: 0.5rem;
+
+    /* Glassmorphism custom properties */
+    --glass-opacity: 0.1;
+    --glass-blur: 16px;
+    --glass-saturation: 180%;
+    --glass-border-opacity: 0.2;
+    --glass-shadow-opacity: 0.1;
+  }
+ 
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+ 
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+ 
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+ 
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+ 
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+ 
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+ 
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+ 
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    /* Dark mode glass adjustments */
+    --glass-opacity: 0.2;
+    --glass-border-opacity: 0.1;
+    --glass-shadow-opacity: 0.3;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================
+   Glassmorphism utility classes are in styles/glass-system.css
+   (imported above). This file contains only Tailwind-layer
+   utilities that require @apply for animations and shadows.
+   ============================================ */
+
+/* ============================================
+   SHADOW UTILITIES
+   ============================================ */
+
+@layer utilities {
+  .shadow-glass {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, var(--glass-shadow-opacity));
+  }
+  
+  .shadow-glass-lg {
+    box-shadow: 0 16px 48px 0 rgba(0, 0, 0, calc(var(--glass-shadow-opacity) * 1.5));
+  }
+  
+  .shadow-glass-sm {
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, calc(var(--glass-shadow-opacity) * 0.5));
+  }
+
+  .shadow-inner-glass {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+@layer utilities {
+  .animate-in {
+    animation: animate-in 0.2s ease-out;
+  }
+  .animate-out {
+    animation: animate-out 0.2s ease-out;
+  }
+  .fade-in-0 {
+    animation: fade-in 0.2s ease-out;
+  }
+  .fade-out-0 {
+    animation: fade-out 0.2s ease-out;
+  }
+  .zoom-in-95 {
+    animation: zoom-in-95 0.2s ease-out;
+  }
+  .zoom-out-95 {
+    animation: zoom-out-95 0.2s ease-out;
+  }
+  .slide-in-from-top-full {
+    animation: slide-in-from-top-full 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .slide-out-to-right-full {
+    animation: slide-out-to-right-full 0.2s ease-out;
+  }
+  .slide-in-from-left-1\/2 {
+    animation: slide-in-from-left-1\/2 0.2s ease-out;
+  }
+  .slide-in-from-top-\[48\%\] {
+    animation: slide-in-from-top-48 0.2s ease-out;
+  }
+  .slide-out-to-left-1\/2 {
+    animation: slide-out-to-left-1\/2 0.2s ease-out;
+  }
+  .slide-out-to-top-\[48\%\] {
+    animation: slide-out-to-top-48 0.2s ease-out;
+  }
+  .slide-in-from-bottom-full {
+    animation: slide-in-from-bottom-full 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .slide-in-from-bottom-2 {
+    animation: slide-in-from-bottom-2 0.2s ease-out;
+  }
+  .slide-in-from-top-2 {
+    animation: slide-in-from-top-2 0.2s ease-out;
+  }
+  .slide-in-from-left-2 {
+    animation: slide-in-from-left-2 0.2s ease-out;
+  }
+  .slide-in-from-right-2 {
+    animation: slide-in-from-right-2 0.2s ease-out;
+  }
+  .slide-out-to-bottom-2 {
+    animation: slide-out-to-bottom-2 0.2s ease-out;
+  }
+  .slide-out-to-top-2 {
+    animation: slide-out-to-top-2 0.2s ease-out;
+  }
+  .slide-out-to-left-2 {
+    animation: slide-out-to-left-2 0.2s ease-out;
+  }
+  .slide-out-to-right-2 {
+    animation: slide-out-to-right-2 0.2s ease-out;
+  }
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes animate-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes animate-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out-95 {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slide-in-from-top-full {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-to-right-full {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-from-left-1\/2 {
+  from {
+    transform: translateX(-50%) translateY(-50%) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top-48 {
+  from {
+    transform: translateX(-50%) translateY(-48%) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-to-left-1\/2 {
+  from {
+    transform: translateX(-50%) translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(-50%) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-top-48 {
+  from {
+    transform: translateX(-50%) translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(-48%) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-from-bottom-full {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-bottom-2 {
+  from {
+    transform: translateY(0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top-2 {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-left-2 {
+  from {
+    transform: translateX(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-right-2 {
+  from {
+    transform: translateX(0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-to-bottom-2 {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-top-2 {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-left-2 {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-0.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-right-2 {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0.5rem);
+    opacity: 0;
+  }
+}

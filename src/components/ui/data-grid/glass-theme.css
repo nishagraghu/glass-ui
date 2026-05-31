@@ -1,0 +1,59 @@
+/**
+ * AG Grid Glass Theme — CSS Variable Overrides
+ *
+ * Opt-in via the `data-grid-glass` className on <DataGrid>.
+ * Overrides AG Grid's internal CSS variables for a glassmorphism look
+ * (translucent rows, headers, and borders).
+ *
+ * Usage:
+ *   <DataGrid glass className="data-grid-glass" ... />
+ */
+
+.data-grid-glass {
+  /* Header */
+  --ag-header-background-color: rgba(255, 255, 255, 0.05);
+  --ag-header-foreground-color: inherit;
+  --ag-header-column-separator-color: rgba(255, 255, 255, 0.1);
+  --ag-header-column-resize-handle-color: rgba(255, 255, 255, 0.15);
+
+  /* Rows */
+  --ag-odd-row-background-color: rgba(255, 255, 255, 0.02);
+  --ag-row-hover-color: rgba(255, 255, 255, 0.08);
+  --ag-selected-row-background-color: rgba(255, 255, 255, 0.12);
+
+  /* Borders */
+  --ag-border-color: rgba(255, 255, 255, 0.1);
+  --ag-row-border-color: rgba(255, 255, 255, 0.05);
+  --ag-secondary-border-color: rgba(255, 255, 255, 0.06);
+
+  /* Background */
+  --ag-background-color: transparent;
+
+  /* Inputs (filters, editors) */
+  --ag-input-focus-border-color: rgba(255, 255, 255, 0.3);
+  --ag-input-disabled-background-color: rgba(255, 255, 255, 0.05);
+
+  /* Misc */
+  --ag-font-family: inherit;
+  --ag-font-size: 13px;
+  --ag-foreground-color: inherit;
+
+  /* Pagination */
+  --ag-panel-background-color: rgba(255, 255, 255, 0.03);
+
+  /* Popups (column menu, context menu, filter popup) */
+  --ag-popup-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark mode overrides */
+.dark .data-grid-glass {
+  --ag-header-background-color: rgba(0, 0, 0, 0.2);
+  --ag-odd-row-background-color: rgba(0, 0, 0, 0.15);
+  --ag-row-hover-color: rgba(255, 255, 255, 0.05);
+  --ag-selected-row-background-color: rgba(255, 255, 255, 0.1);
+  --ag-header-column-separator-color: rgba(255, 255, 255, 0.06);
+  --ag-border-color: rgba(255, 255, 255, 0.08);
+  --ag-row-border-color: rgba(255, 255, 255, 0.04);
+  --ag-input-focus-border-color: rgba(255, 255, 255, 0.2);
+  --ag-panel-background-color: rgba(0, 0, 0, 0.15);
+}
