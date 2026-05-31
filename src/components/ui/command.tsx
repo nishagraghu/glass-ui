@@ -2,22 +2,28 @@ import * as React from "react"
 import { type DialogProps } from "@radix-ui/react-dialog"
 import { Command as CommandPrimitive } from "cmdk"
 import { Search } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { fadeSlideUp } from "../../lib/motion"
 import { Dialog, DialogContent } from "./dialog"
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive
-    ref={ref}
+>(({ className, children, ...props }, ref) => (
+  <motion.div
+    ref={ref as any}
     className={cn(
       "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground glass-panel",
       className
     )}
-    {...props}
-  />
+    variants={fadeSlideUp}
+    initial="hidden"
+    animate="visible"
+  >
+    <CommandPrimitive {...props}>{children}</CommandPrimitive>
+  </motion.div>
 ))
 Command.displayName = CommandPrimitive.displayName
 

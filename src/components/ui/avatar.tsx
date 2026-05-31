@@ -1,12 +1,14 @@
 import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { fadeSlideUp } from "../../lib/motion"
 
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AvatarPrimitive.Root
     ref={ref}
     className={cn(
@@ -14,7 +16,15 @@ const Avatar = React.forwardRef<
       className
     )}
     {...props}
-  />
+  >
+    <motion.span
+      className="absolute inset-0"
+      variants={fadeSlideUp}
+      initial="hidden"
+      animate="visible"
+    />
+    {children}
+  </AvatarPrimitive.Root>
 ))
 Avatar.displayName = AvatarPrimitive.Root.displayName
 

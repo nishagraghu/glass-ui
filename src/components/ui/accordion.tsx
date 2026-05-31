@@ -2,8 +2,10 @@ import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import { cva, type VariantProps } from "class-variance-authority"
 import { ChevronDown } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { accordionContent } from "../../lib/motion"
 
 const accordionItemVariants = cva("border-b", {
   variants: {
@@ -68,12 +70,16 @@ const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
-    ref={ref}
-    className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
-    {...props}
-  >
-    <div className={cn("pb-4 pt-0", className)}>{children}</div>
+  <AccordionPrimitive.Content asChild ref={ref} {...props}>
+    <motion.div
+      className="overflow-hidden text-sm"
+      variants={accordionContent}
+      initial="closed"
+      animate="open"
+      exit="closed"
+    >
+      <div className={cn("pb-4 pt-0", className)}>{children}</div>
+    </motion.div>
   </AccordionPrimitive.Content>
 ))
 

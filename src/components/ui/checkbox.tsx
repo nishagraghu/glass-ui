@@ -1,26 +1,35 @@
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 import { Check } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { hoverScale, tapScale } from "../../lib/motion"
 
 const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
 >(({ className, ...props }, ref) => (
-  <CheckboxPrimitive.Root
-    ref={ref}
-    className={cn(
-      "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground glass transition-colors",
-      className
-    )}
-    {...props}
-  >
-    <CheckboxPrimitive.Indicator
-      className={cn("flex items-center justify-center text-current")}
+  <CheckboxPrimitive.Root asChild ref={ref} {...props}>
+    <motion.button
+      className={cn(
+        "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground glass",
+        className
+      )}
+      whileHover={hoverScale}
+      whileTap={tapScale}
     >
-      <Check className="h-3 w-3" />
-    </CheckboxPrimitive.Indicator>
+      <CheckboxPrimitive.Indicator asChild>
+        <motion.span
+          className="flex items-center justify-center text-current"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          exit={{ scale: 0 }}
+        >
+          <Check className="h-3 w-3" />
+        </motion.span>
+      </CheckboxPrimitive.Indicator>
+    </motion.button>
   </CheckboxPrimitive.Root>
 ))
 Checkbox.displayName = CheckboxPrimitive.Root.displayName

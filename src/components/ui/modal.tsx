@@ -2,19 +2,15 @@ import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import { X } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
-
-// ============================================
-// MODAL
-// ============================================
+import { fadeInOut, scaleInOut, slideFromPosition } from "../../lib/motion"
 
 const Modal = DialogPrimitive.Root
 const ModalTrigger = DialogPrimitive.Trigger
 const ModalPortal = DialogPrimitive.Portal
 const ModalClose = DialogPrimitive.Close
-
-// ── Overlay ──
 
 interface ModalOverlayProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> {
@@ -31,25 +27,25 @@ const ModalOverlay = React.forwardRef<
     md: "backdrop-blur-md",
     lg: "backdrop-blur-xl",
   }
-
   return (
-    <DialogPrimitive.Overlay
-      ref={ref}
-      className={cn(
-        "fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-        blurMap[blur],
-        className
-      )}
-      {...props}
-    />
+    <DialogPrimitive.Overlay asChild ref={ref} {...props}>
+      <motion.div
+        className={cn(
+          "fixed inset-0 z-50 bg-black/60",
+          blurMap[blur],
+          className
+        )}
+        variants={fadeInOut}
+        initial="hidden"
+        animate="visible"
+      />
+    </DialogPrimitive.Overlay>
   )
 })
 ModalOverlay.displayName = "ModalOverlay"
 
-// ── Content Size & Position Variants ──
-
 const modalContentVariants = cva(
-  "fixed z-50 grid gap-4 border shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:rounded-lg glass-panel",
+  "z-50 grid gap-4 border shadow-lg sm:rounded-lg",
   {
     variants: {
       size: {
@@ -62,25 +58,28 @@ const modalContentVariants = cva(
         "4xl": "w-full max-w-4xl",
         full: "w-[calc(100vw-2rem)] h-[calc(100vh-2rem)] max-w-none",
       },
-      position: {
-        center:
-          "left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
-        top: "left-[50%] top-4 translate-x-[-50%] data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
-        bottom:
-          "left-[50%] bottom-4 translate-x-[-50%] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
-        left: "left-4 top-[50%] translate-y-[-50%] data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
-        right:
-          "right-4 top-[50%] translate-y-[-50%] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
-      },
     },
     defaultVariants: {
       size: "md",
-      position: "center",
     },
   }
 )
 
-// ── Content ──
+const positionClasses: Record<string, string> = {
+  center: "fixed inset-0 z-50 flex items-center justify-center",
+  top: "fixed inset-x-0 top-4 z-50 flex justify-center",
+  bottom: "fixed inset-x-0 bottom-4 z-50 flex justify-center",
+  left: "fixed inset-y-0 left-4 z-50 flex items-center",
+  right: "fixed inset-y-0 right-4 z-50 flex items-center",
+}
+
+const positionVariants = {
+  center: scaleInOut,
+  top: slideFromPosition.top,
+  bottom: slideFromPosition.bottom,
+  left: slideFromPosition.left,
+  right: slideFromPosition.right,
+}
 
 interface ModalContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
@@ -94,35 +93,45 @@ const ModalContent = React.forwardRef<
   ModalContentProps
 >(
   (
-    { className, children, size, position, hideClose = false, glass = true, ...props },
+    { className, children, size, position = "center", hideClose = false, glass = true, ...props },
     ref
-  ) => (
-    <ModalPortal>
-      <ModalOverlay />
-      <DialogPrimitive.Content
-        ref={ref}
-        className={cn(
-          modalContentVariants({ size, position }),
-          !glass && "bg-background border-border backdrop-blur-none",
-          "p-6",
-          className
-        )}
-        {...props}
-      >
-        {children}
-        {!hideClose && (
-          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-            <X className="h-4 w-4" />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </ModalPortal>
-  )
+  ) => {
+    const variants = positionVariants[position ?? "center"]
+    const wrapperClass = positionClasses[position ?? "center"]
+    const { "data-testid": _, ...radixProps } = props as any
+    return (
+      <ModalPortal>
+        <ModalOverlay />
+        <DialogPrimitive.Content asChild ref={ref} {...radixProps}>
+          <div className={wrapperClass}>
+            <motion.div
+              className={cn(
+                modalContentVariants({ size }),
+                "bg-background text-foreground",
+                glass !== false && "glass-panel",
+                "p-6",
+                className
+              )}
+              data-testid={(props as any)["data-testid"]}
+              variants={variants}
+              initial="hidden"
+              animate="visible"
+            >
+              {children}
+              {!hideClose && (
+                <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">Close</span>
+                </DialogPrimitive.Close>
+              )}
+            </motion.div>
+          </div>
+        </DialogPrimitive.Content>
+      </ModalPortal>
+    )
+  }
 )
 ModalContent.displayName = "ModalContent"
-
-// ── Header ──
 
 const ModalHeader = ({
   className,
@@ -138,8 +147,6 @@ const ModalHeader = ({
 )
 ModalHeader.displayName = "ModalHeader"
 
-// ── Title ──
-
 const ModalTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
@@ -151,8 +158,6 @@ const ModalTitle = React.forwardRef<
   />
 ))
 ModalTitle.displayName = "ModalTitle"
-
-// ── Description ──
 
 const ModalDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
@@ -166,8 +171,6 @@ const ModalDescription = React.forwardRef<
 ))
 ModalDescription.displayName = "ModalDescription"
 
-// ── Body ──
-
 const ModalBody = ({
   className,
   children,
@@ -178,8 +181,6 @@ const ModalBody = ({
   </div>
 )
 ModalBody.displayName = "ModalBody"
-
-// ── Footer ──
 
 const ModalFooter = ({
   className,

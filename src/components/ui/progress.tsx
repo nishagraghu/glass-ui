@@ -1,7 +1,9 @@
 import * as React from "react"
 import * as ProgressPrimitive from "@radix-ui/react-progress"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { tSlow } from "../../lib/motion"
 
 const Progress = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
@@ -15,10 +17,13 @@ const Progress = React.forwardRef<
     )}
     {...props}
   >
-    <ProgressPrimitive.Indicator
-      className="h-full w-full flex-1 bg-primary transition-all"
-      style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
-    />
+    <ProgressPrimitive.Indicator asChild>
+      <motion.div
+        className="h-full w-full flex-1 bg-primary"
+        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+        layout
+      />
+    </ProgressPrimitive.Indicator>
   </ProgressPrimitive.Root>
 ))
 Progress.displayName = ProgressPrimitive.Root.displayName
@@ -54,17 +59,17 @@ const CircularProgress = React.forwardRef<
           strokeWidth={strokeWidth}
           className="text-secondary"
         />
-        <circle
+        <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           fill="none"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
-          className="text-primary transition-all duration-300"
+          className="text-primary"
+          animate={{ strokeDashoffset }}
+          transition={tSlow}
         />
       </svg>
       {children && (

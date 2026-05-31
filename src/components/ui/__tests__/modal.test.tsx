@@ -101,8 +101,9 @@ describe("Modal", () => {
         </ModalContent>
       </Modal>
     )
-    // When glass=false, backdrop-blur classes are removed
-    expect(screen.getByTestId("modal")).toHaveClass("backdrop-blur-none")
+    // When glass=false, glass-panel is not applied, bg-background is used
+    expect(screen.getByTestId("modal")).not.toHaveClass("glass-panel")
+    expect(screen.getByTestId("modal")).toHaveClass("bg-background")
   })
 
   it("renders full-screen modal", () => {

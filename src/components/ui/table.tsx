@@ -1,7 +1,9 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { fadeSlideUp } from "../../lib/motion"
 
 const tableVariants = cva("w-full caption-bottom text-sm", {
   variants: {
@@ -33,13 +35,18 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
     const resolvedVariant = glass ? "glass" : variant
 
     return (
-      <div className={cn("relative w-full overflow-auto", resolvedVariant === "glass" && "rounded-xl border border-white/20 dark:border-white/10")}>
+      <motion.div
+        className={cn("relative w-full overflow-auto", resolvedVariant === "glass" && "rounded-xl border border-white/20 dark:border-white/10")}
+        variants={fadeSlideUp}
+        initial="hidden"
+        animate="visible"
+      >
         <table
           ref={ref}
           className={cn(tableVariants({ variant: resolvedVariant, size }), className)}
           {...props}
         />
-      </div>
+      </motion.div>
     )
   }
 )

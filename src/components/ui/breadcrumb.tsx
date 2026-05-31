@@ -2,8 +2,10 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { ChevronRight, MoreHorizontal } from "lucide-react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { fadeSlideUp } from "../../lib/motion"
 
 const breadcrumbVariants = cva("", {
   variants: {
@@ -37,10 +39,13 @@ const Breadcrumb = React.forwardRef<
 >(({ variant, size, glass, className, ...props }, ref) => {
   const resolvedVariant = glass ? "glass" : variant
   return (
-    <nav
+    <motion.nav
       ref={ref}
       aria-label="breadcrumb"
       className={cn(breadcrumbVariants({ variant: resolvedVariant, size }), className)}
+      variants={fadeSlideUp}
+      initial="hidden"
+      animate="visible"
       {...props}
     />
   )

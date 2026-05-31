@@ -5,7 +5,6 @@ import { Skeleton } from "../skeleton"
 describe("Skeleton", () => {
   it("renders with default variant", () => {
     const { container } = render(<Skeleton />)
-    expect(container.firstChild).toHaveClass("animate-pulse")
     expect(container.firstChild).toHaveClass("rounded-md")
   })
 

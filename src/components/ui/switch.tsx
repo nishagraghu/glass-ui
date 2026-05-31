@@ -1,7 +1,9 @@
 import * as React from "react"
 import * as SwitchPrimitives from "@radix-ui/react-switch"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { hoverScale, tEaseInOut } from "../../lib/motion"
 
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,
@@ -15,11 +17,14 @@ const Switch = React.forwardRef<
     {...props}
     ref={ref}
   >
-    <SwitchPrimitives.Thumb
-      className={cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
-      )}
-    />
+    <SwitchPrimitives.Thumb asChild>
+      <motion.span
+        className="pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0"
+        animate={{ x: (props as any).checked || (props as any).defaultChecked ? 20 : 0 }}
+        transition={tEaseInOut}
+        layout
+      />
+    </SwitchPrimitives.Thumb>
   </SwitchPrimitives.Root>
 ))
 Switch.displayName = SwitchPrimitives.Root.displayName

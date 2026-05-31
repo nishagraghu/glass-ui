@@ -1,16 +1,23 @@
 import * as React from "react"
+import { motion } from "framer-motion"
 import { cn } from "../../lib/utils"
+import { fadeSlideUp } from "../../lib/motion"
 
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
+  <motion.div
     ref={ref}
     className={cn(
       "rounded-xl border bg-card text-card-foreground shadow-sm glass-panel overflow-hidden",
       className
     )}
+    variants={fadeSlideUp}
+    initial="hidden"
+    animate="visible"
+    whileHover={{ y: -2, boxShadow: "0 8px 30px rgba(0,0,0,0.12)" }}
+    transition={{ duration: 0.2 }}
     {...props}
   />
 ))

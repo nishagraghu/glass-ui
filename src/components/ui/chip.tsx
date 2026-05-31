@@ -1,8 +1,10 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { X } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
+import { fadeSlideUp, hoverScale } from "../../lib/motion"
 
 const chipVariants = cva(
   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
@@ -55,8 +57,12 @@ function Chip({
   ...props
 }: ChipProps) {
   return (
-    <div
+    <motion.div
       className={cn(chipVariants({ variant, size }), className)}
+      variants={fadeSlideUp}
+      initial="hidden"
+      animate="visible"
+      whileHover={hoverScale}
       {...props}
     >
       {avatar && <span className="flex-shrink-0">{avatar}</span>}
@@ -74,7 +80,7 @@ function Chip({
           <X className="h-3 w-3" />
         </button>
       )}
-    </div>
+    </motion.div>
   )
 }
 

@@ -1,7 +1,9 @@
 import { cva, type VariantProps } from "class-variance-authority"
+import { motion } from "framer-motion"
 import { cn } from "../../lib/utils"
+import { pulse } from "../../lib/motion"
 
-const skeletonVariants = cva("animate-pulse rounded-md", {
+const skeletonVariants = cva("rounded-md", {
   variants: {
     variant: {
       default: "bg-muted",
@@ -30,8 +32,11 @@ function Skeleton({
 }: SkeletonProps) {
   const resolvedVariant = glass ? "glass" : variant
   return (
-    <div
+    <motion.div
       className={cn(skeletonVariants({ variant: resolvedVariant }), className)}
+      variants={pulse}
+      animate="animate"
+      transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
       {...props}
     />
   )
