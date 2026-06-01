@@ -37,7 +37,7 @@ function Skeleton({
       variants={pulse}
       animate="animate"
       transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-      {...props}
+      {...(props as any)}
     />
   )
 }

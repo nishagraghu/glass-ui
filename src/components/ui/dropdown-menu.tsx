@@ -39,7 +39,7 @@ const DropdownMenuSubContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
 >(({ className, children, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubContent asChild ref={ref}>
+  <DropdownMenuPrimitive.SubContent asChild ref={ref} {...(props as any)}>
     <motion.div
       className={cn(
         "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg glass-panel",
@@ -63,7 +63,7 @@ const DropdownMenuContent = React.forwardRef<
   const side = (props.side || "bottom") as keyof typeof slideFromSide
   return (
     <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content asChild ref={ref} sideOffset={sideOffset}>
+      <DropdownMenuPrimitive.Content asChild ref={ref} sideOffset={sideOffset} {...(props as any)}>
         <motion.div
           className={cn(
             "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md glass-panel",

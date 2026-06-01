@@ -3,7 +3,7 @@ import * as SwitchPrimitives from "@radix-ui/react-switch"
 import { motion } from "framer-motion"
 
 import { cn } from "../../lib/utils"
-import { hoverScale, tEaseInOut } from "../../lib/motion"
+import { tEaseInOut } from "../../lib/motion"
 
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,

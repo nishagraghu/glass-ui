@@ -20,7 +20,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         variants={fadeSlideUp}
         initial="hidden"
         animate="visible"
-        {...props}
+        {...(props as any)}
       />
     )
   }

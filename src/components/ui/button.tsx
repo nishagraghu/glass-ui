@@ -55,7 +55,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <Comp
           className={cn(buttonVariants({ variant, size, className }))}
           ref={ref}
-          {...props}
+          {...(props as any)}
         >
           {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {children}
@@ -69,7 +69,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={loading || props.disabled}
         whileHover={hoverScale}
         whileTap={tapScale}
-        {...props}
+        {...(props as any)}
       >
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {children}

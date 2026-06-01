@@ -19,7 +19,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         variants={fadeSlideUp}
         initial="hidden"
         animate="visible"
-        {...props}
+        {...(props as any)}
       />
     )
   }

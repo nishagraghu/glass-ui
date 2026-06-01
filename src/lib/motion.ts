@@ -89,7 +89,7 @@ export const slideFromPosition: Record<string, Variants> = {
 }
 
 // ── Nav Menu Content (wider slides) ──
-export const slideNavFromSide: Variants = {
+export const slideNavFromSide: Record<string, Variants> = {
   fromStart: { hidden: { opacity: 0, x: -52 }, visible: { opacity: 1, x: 0, transition: tEaseInOut } },
   fromEnd: { hidden: { opacity: 0, x: 52 }, visible: { opacity: 1, x: 0, transition: tEaseInOut } },
   toStart: { hidden: { opacity: 1, x: 0 }, visible: { opacity: 0, x: -52 } },

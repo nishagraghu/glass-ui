@@ -41,7 +41,7 @@ function Badge({ className, variant, ...props }: BadgeProps) {
       initial="hidden"
       animate="visible"
       whileHover={hoverScale}
-      {...props}
+      {...(props as any)}
     />
   )
 }

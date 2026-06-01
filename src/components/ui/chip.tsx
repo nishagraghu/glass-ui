@@ -63,7 +63,7 @@ function Chip({
       initial="hidden"
       animate="visible"
       whileHover={hoverScale}
-      {...props}
+      {...(props as any)}
     >
       {avatar && <span className="flex-shrink-0">{avatar}</span>}
       {icon && <span className="flex-shrink-0">{icon}</span>}

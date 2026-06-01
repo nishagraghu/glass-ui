@@ -84,6 +84,7 @@ const positionVariants = {
 interface ModalContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
     VariantProps<typeof modalContentVariants> {
+  position?: "center" | "top" | "bottom" | "left" | "right"
   hideClose?: boolean
   glass?: boolean
 }

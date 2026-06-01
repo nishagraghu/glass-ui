@@ -1,4 +1,4 @@
-/// <reference types="vitest/config" />
+/// <reference types="vite/client" />
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 import { resolve } from "path"
@@ -10,7 +10,8 @@ export default defineConfig({
     react(),
     dts({
       insertTypesEntry: true,
-      include: ["src/components", "src/lib", "src/hooks", "src/providers"],
+      include: ["src"], tsconfigPath: "./tsconfig.app.json",
+      exclude: ["src/**/*.stories.tsx", "src/**/*.test.tsx", "src/**/__tests__/**"],
     }),
   ],
   build: {
@@ -40,12 +41,5 @@ export default defineConfig({
         },
       },
     },
-  },
-  test: {
-    environment: "jsdom",
-    globals: true,
-    setupFiles: ["./src/test-setup.ts"],
-    include: ["src/**/*.test.{ts,tsx}"],
-    css: true,
   },
 })

@@ -46,7 +46,7 @@ const Breadcrumb = React.forwardRef<
       variants={fadeSlideUp}
       initial="hidden"
       animate="visible"
-      {...props}
+      {...(props as any)}
     />
   )
 })
@@ -62,7 +62,7 @@ const BreadcrumbList = React.forwardRef<
       "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
       className
     )}
-    {...props}
+    {...(props as any)}
   />
 ))
 BreadcrumbList.displayName = "BreadcrumbList"
@@ -74,7 +74,7 @@ const BreadcrumbItem = React.forwardRef<
   <li
     ref={ref}
     className={cn("inline-flex items-center gap-1.5", className)}
-    {...props}
+    {...(props as any)}
   />
 ))
 BreadcrumbItem.displayName = "BreadcrumbItem"
@@ -91,7 +91,7 @@ const BreadcrumbLink = React.forwardRef<
     <Comp
       ref={ref}
       className={cn("transition-colors hover:text-foreground", className)}
-      {...props}
+      {...(props as any)}
     />
   )
 })
@@ -107,7 +107,7 @@ const BreadcrumbPage = React.forwardRef<
     aria-disabled="true"
     aria-current="page"
     className={cn("font-normal text-foreground", className)}
-    {...props}
+    {...(props as any)}
   />
 ))
 BreadcrumbPage.displayName = "BreadcrumbPage"
@@ -121,7 +121,7 @@ const BreadcrumbSeparator = ({
     role="presentation"
     aria-hidden="true"
     className={cn("[&>svg]:size-3.5", className)}
-    {...props}
+    {...(props as any)}
   >
     {children ?? <ChevronRight />}
   </li>
@@ -136,7 +136,7 @@ const BreadcrumbEllipsis = ({
     role="presentation"
     aria-hidden="true"
     className={cn("flex h-9 w-9 items-center justify-center", className)}
-    {...props}
+    {...(props as any)}
   >
     <MoreHorizontal className="h-4 w-4" />
     <span className="sr-only">More</span>
